@@ -6,6 +6,7 @@ pipeline {
         APP_NAME = 'EmployeeManagement'
         APP_VERSION = '1.0'
         ENVIRONMENT = 'development'
+        PYTHON = 'C:/Users/jahna/AppData/Local/Programs/Python/Python311/python.exe'
     }
 
     stages {
@@ -20,26 +21,25 @@ pipeline {
         stage('Dependency Installation') {
             steps {
                 echo 'Installing Python dependencies'
-                bat 'python --version'
-                bat 'python -m pip install -r requirements.txt'
+                bat '"%PYTHON%" --version'
+                bat '"%PYTHON%" -m pip install -r requirements.txt'
             }
         }
 
         stage('Testing') {
             steps {
                 echo 'Executing Python test cases'
-                bat 'python -m unittest test_app.py -v'
+                bat '"%PYTHON%" -m unittest test_app.py -v'
             }
         }
 
         stage('Build Verification') {
             steps {
-                echo 'Verifying Employee Management Application'
                 echo "Application Name: ${APP_NAME}"
                 echo "Application Version: ${APP_VERSION}"
                 echo "Environment: ${ENVIRONMENT}"
 
-                bat 'python app.py'
+                bat '"%PYTHON%" app.py'
             }
         }
     }
